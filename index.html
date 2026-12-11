@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sorry Chinnari 💗</title>
+<meta name="claude:search" content="A romantic apology page for a girlfriend named Chinnari. A huge glowing Sorry Chinnari sits in the background with floating hearts. The Don’t Accept Sorry button runs away whenever touched, so the only option is Accept Sorry, which reveals a thank-you message with confetti. Looks like a playful love card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#ffd1e3; --bg2:#ffb3d1; --bg3:#e8b8ff;
+  --bgtext:rgba(255,255,255,.55); --glow:rgba(255,64,129,.35);
+  --card:rgba(255,255,255,.45); --cardb:rgba(255,255,255,.8);
+  --ink:#6b1038; --accent:#ff2e7e; --accent2:#ff7ab0; --ghost:#fff; --ghostink:#a3205a;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg1:#2a0a22; --bg2:#4a1236; --bg3:#2d1250;
+    --bgtext:rgba(255,120,180,.16); --glow:rgba(255,64,129,.45);
+    --card:rgba(255,255,255,.08); --cardb:rgba(255,255,255,.2);
+    --ink:#ffe3ef; --ghost:#3a1230; --ghostink:#ffc2dc;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#2a0a22; --bg2:#4a1236; --bg3:#2d1250;
+  --bgtext:rgba(255,120,180,.16); --glow:rgba(255,64,129,.45);
+  --card:rgba(255,255,255,.08); --cardb:rgba(255,255,255,.2);
+  --ink:#ffe3ef; --ghost:#3a1230; --ghostink:#ffc2dc;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{
+  margin:0;height:100%;min-height:100vh;overflow:hidden;position:relative;
+  font-family:'Quicksand',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);
+  background:linear-gradient(135deg,var(--bg1),var(--bg2) 50%,var(--bg3));
+  background-size:200% 200%;animation:flow 14s ease-in-out infinite;
+  display:flex;align-items:center;justify-content:center;
+}
+@keyframes flow{50%{background-position:100% 100%}}
+
+/* Giant background text */
+.bg-text{
+  position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Great Vibes','Brush Script MT',cursive;font-size:clamp(5rem,26vw,20rem);line-height:.85;
+  color:var(--bgtext);text-shadow:0 0 40px var(--glow);text-align:center;pointer-events:none;user-select:none;
+  animation:breathe 4s ease-in-out infinite;z-index:0;
+}
+@keyframes breathe{50%{transform:scale(1.04)}}
+
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.heart{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.8}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+.card{
+  position:relative;z-index:2;width:min(92vw,520px);padding:clamp(1.5rem,5vw,2.6rem);text-align:center;
+  background:var(--card);border:1.5px solid var(--cardb);border-radius:36px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 20px 60px var(--glow),inset 0 1px 0 var(--cardb);
+}
+.emoji-big{font-size:3.2rem;display:inline-block;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+h1{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400;font-size:clamp(2.4rem,9vw,3.6rem);margin:.2rem 0 .4rem}
+.msg{font-size:1.05rem;line-height:1.6;margin:0 auto 1.6rem;max-width:34ch}
+.buttons{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;min-height:56px}
+button{
+  font:700 1rem 'Quicksand',system-ui,sans-serif;border:0;border-radius:999px;padding:.95rem 1.6rem;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .2s,box-shadow .2s;
+}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#yes{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 8px 24px var(--glow);animation:pulse 1.8s ease-in-out infinite}
+#yes:hover{transform:scale(1.1)}
+@keyframes pulse{50%{box-shadow:0 8px 40px var(--accent)}}
+#no{background:var(--ghost);color:var(--ghostink);box-shadow:0 6px 18px rgba(0,0,0,.12);z-index:5}
+#no.run{position:fixed;transition:left .25s cubic-bezier(.3,1.6,.5,1),top .25s cubic-bezier(.3,1.6,.5,1)}
+
+.thanks{display:none}
+.thanks h2{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400;font-size:clamp(2.4rem,10vw,4rem);margin:.4rem 0;line-height:1.15}
+.thanks .big{font-size:clamp(2.4rem,9vw,3.4rem);letter-spacing:.2em}
+.done .intro{display:none}
+.done .thanks{display:block;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bg-text" aria-hidden="true"><span>Sorry</span><span>Chinnari</span></div>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<main class="card" id="card">
+  <div class="intro">
+    <div class="emoji-big">🥺</div>
+    <h1>Sorry Chinnari</h1>
+    <p class="msg">I messed up, and my heart feels heavy without your smile. Please forgive me? 💕</p>
+    <div class="buttons" id="buttons">
+      <button id="yes">Accept Sorry 💖</button>
+      <button id="no">Don’t Accept Sorry 😤</button>
+    </div>
+  </div>
+  <div class="thanks" aria-live="polite">
+    <div class="big">💖🥰💖</div>
+    <h2>Thank You,<br>Love You Chinnari</h2>
+    <div class="big">😘💞🌹</div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var no=document.getElementById('no'), yes=document.getElementById('yes');
+  var taunts=['Nope 😜','Try again 🙈','Too slow 💨','Catch me 😝','Just say yes 🥹','Pleaseee 💗','Can’t click me 😎'];
+  var n=0;
+  function dodge(e){
+    if(e){e.preventDefault&&e.preventDefault();e.stopPropagation&&e.stopPropagation();}
+    var w=no.offsetWidth,h=no.offsetHeight,pad=12;
+    var maxX=window.innerWidth-w-pad,maxY=window.innerHeight-h-pad,x,y,t=0,yr=yes.getBoundingClientRect();
+    do{
+      x=pad+Math.random()*Math.max(0,maxX-pad);
+      y=pad+Math.random()*Math.max(0,maxY-pad);
+      t++;
+    }while(t<20 && x<yr.right+10 && x+w>yr.left-10 && y<yr.bottom+10 && y+h>yr.top-10);
+    no.classList.add('run');
+    no.style.left=x+'px';no.style.top=y+'px';
+    no.textContent=taunts[n++%taunts.length];
+    yes.style.transform='scale('+Math.min(1.5,1+n*.05)+')';
+  }
+  ['pointerenter','pointerdown','touchstart','mousedown','click','focus'].forEach(function(ev){
+    no.addEventListener(ev,dodge,{passive:false});
+  });
+
+  var hearts=document.getElementById('hearts');
+  var set=['💖','💗','💕','💘','🌸','💞','✨'];
+  function heart(burst,x,y){
+    var s=document.createElement('span');
+    s.className='heart';s.textContent=set[Math.floor(Math.random()*set.length)];
+    s.style.left=(burst?x:Math.random()*100)+(burst?'px':'%');
+    if(burst){s.style.bottom='auto';s.style.top=y+'px';}
+    s.style.fontSize=(14+Math.random()*28)+'px';
+    s.style.animationDuration=(burst?2+Math.random()*2:6+Math.random()*6)+'s';
+    hearts.appendChild(s);
+    setTimeout(function(){s.remove()},13000);
+  }
+  setInterval(function(){heart()},600);
+  for(var i=0;i<10;i++)heart();
+
+  yes.addEventListener('click',function(){
+    document.getElementById('buttons').style.display='none';
+    no.style.display='none';
+    document.getElementById('card').classList.add('done');
+    for(var i=0;i<70;i++){
+      (function(i){setTimeout(function(){
+        heart(true,Math.random()*window.innerWidth,window.innerHeight*(.4+Math.random()*.6));
+      },i*30)})(i);
+    }
+    setInterval(function(){heart();heart();},250);
+  });
+})();
+</script>
+</body>
+</html>
